@@ -23,9 +23,18 @@ picture img{height:100%;object-fit:cover}
  .steps picture{outline:1px solid #ffffff18}
 .steps figcaption{margin-top:12px;font:700 clamp(16px,1.7vw,22px)/1.18 system-ui,sans-serif;letter-spacing:-.03em}
 .award{text-align:center;padding:clamp(50px,8vw,100px) 16px;background:#000;color:#fff}
-.award strong{display:block;font:900 clamp(42px,7vw,86px)/1.1 system-ui,sans-serif;letter-spacing:-.06em}
-.award small{display:block;font-size:clamp(12px,1.3vw,16px);letter-spacing:.08em;margin-top:8px}
-.award p{margin:22px 0 0;text-transform:uppercase;letter-spacing:.26em;font-size:14px;color:#c6afff}
+.award .festival-logo {
+  display: block;
+  width: min(156px, 62vw);
+  margin: 0 auto;
+  overflow: hidden;
+}
+.award p {
+  margin: 24px 0 0;
+  font-size: 14px;
+  letter-spacing: .26em;
+  text-indent: .26em;
+}
 @media(max-width:640px){.steps,.pair{grid-template-columns:1fr}.steps{gap:26px;padding:24px 5%}}
 </style>
 </head>
@@ -72,7 +81,17 @@ picture img{height:100%;object-fit:cover}
 </picture>
 </div>
 <a class="board" href="https://res.cloudinary.com/nibm0dbr/image/upload/f_auto/q_auto/proyecto1-2.png" target="_blank" rel="noopener"><img src="https://res.cloudinary.com/nibm0dbr/image/upload/f_auto/q_auto/proyecto1-2.png" alt="Ampliar el board de Heatmaps"></a>
-<div class="award"><strong>El Sol</strong><small>Jóvenes Talentos</small><p>Shortlist</p></div>
+<div class="award">
+  <svg class="festival-logo" viewBox="56 31 190 232" role="img" aria-label="El Sol">
+    <defs>
+      <filter id="logo-transparente" color-interpolation-filters="sRGB">
+        <feColorMatrix type="matrix" values="1 0 0 0 1  0 0 0 0 1  0 0 0 0 1  1.07 0 0 0 -0.03"/>
+      </filter>
+    </defs>
+    <image href="el-sol.webp" width="300" height="300" filter="url(#logo-transparente)"/>
+  </svg>
+  <p>SHORTLIST</p>
+</div>
 </main>
 <footer><span>Natalia Marce · Proyecto conceptual</span><a href="https://vimeo.com/1187216645" target="_blank" rel="noopener">Ver en Vimeo ↗</a></footer>
 <script>
