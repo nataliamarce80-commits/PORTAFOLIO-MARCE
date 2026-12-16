@@ -19,9 +19,16 @@ picture img{height:100%;object-fit:cover}
 .mix{grid-template-columns:4fr 3fr}
 .mix>picture{aspect-ratio:576/486}
 .board{cursor:zoom-in}
-.award{text-align:center;padding:7% 0;background:radial-gradient(ellipse at bottom,#142213,transparent 70%);color:#e4c68d;letter-spacing:.2em;font-size:clamp(10px,1.25vw,15px);text-transform:uppercase}
-.award b{display:block;font:1000 clamp(60px,11vw,132px)/1 Arial,sans-serif;letter-spacing:-.075em;color:#bcf600;margin:1% 0 1.5%;padding-right:.075em}
-.award:before{content:"";display:block;width:10px;height:10px;transform:rotate(45deg);border:1px solid;margin:auto auto 2%}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.4vw,18px);padding:clamp(20px,3vw,36px) 2%;background:#10120f}
+.steps figure{margin:0}
+.steps span{display:block;color:#c4ef53;font:clamp(10px,1vw,13px) monospace;letter-spacing:.065em;margin-bottom:12px}
+.steps picture{aspect-ratio:16/10;background:#090b09;outline:1px solid #30352d}
+.steps img{object-fit:contain}
+.steps figcaption{margin-top:12px;font:700 clamp(16px,1.9vw,24px)/1.15 system-ui,sans-serif;letter-spacing:-.03em}
+.award{text-align:center;padding:7% 0;background:#000;color:#fff;letter-spacing:.22em;text-indent:.22em;font-size:clamp(12px,1.4vw,17px)}
+.award div{width:clamp(100px,12vw,150px);aspect-ratio:540/680;overflow:hidden;margin:0 auto 20px}
+.award img{width:292.5926%;transform:translate(-34.81%,-5.53%)}
+@media(max-width:640px){.steps{grid-template-columns:1fr;gap:26px;padding:24px 5%}}
 @media(max-width:640px){.mix,.voice{display:block}.award{padding:12% 0}footer{font-size:11px}}
 </style>
 </head>
@@ -33,6 +40,26 @@ picture img{height:100%;object-fit:cover}
 <img src="entrada.webp" alt="Duo VPN · Duolingo × League of Legends">
 </picture>
 <iframe src="https://player.vimeo.com/video/1236022699?autoplay=0&amp;title=0&amp;byline=0&amp;portrait=0" title="Videocaso de Duo VPN en Vimeo" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe>
+<div class="steps">
+<figure><span>01 / CONEXIÓN</span>
+<picture class="loop">
+<source media="(prefers-reduced-motion: reduce)" srcset="01-activa-y-elige.webp">
+<img src="01-activa-y-elige.gif" alt="Elige portugués y conéctate a São Paulo con Duo VPN.">
+</picture>
+<figcaption>Activa Duo VPN</figcaption></figure>
+<figure><span>02 / CHAT DE VOZ</span>
+<picture class="loop">
+<source media="(prefers-reduced-motion: reduce)" srcset="02-habla-con-tu-equipo.webp">
+<img src="02-habla-con-tu-equipo.gif" alt="Los jugadores coordinan la partida por voz.">
+</picture>
+<figcaption>Habla con tu equipo</figcaption></figure>
+<figure><span>03 / PARTIDA</span>
+<picture class="loop">
+<source media="(prefers-reduced-motion: reduce)" srcset="03-juega-en-otro-idioma.webp">
+<img src="03-juega-en-otro-idioma.gif" alt="El equipo defiende una torre.">
+</picture>
+<figcaption>Juega en otro idioma</figcaption></figure>
+</div>
 <picture class="loop">
 <source media="(prefers-reduced-motion: reduce)" srcset="mapa.jpg">
 <img src="mapa.webp" alt="El mapa de la Grieta conecta jugadores de distintos países.">
@@ -68,7 +95,7 @@ picture img{height:100%;object-fit:cover}
 </picture>
 </div>
 <a class="board" href="duo-vpn-board.webp" target="_blank" rel="noopener"><img src="duo-vpn-board.webp" alt="Ampliar el board de la propuesta conceptual Duo VPN con contexto, idea y ejecución."></a>
-<div class="award"><b>FIAP</b>Shortlist · Estudiantes</div>
+<div class="award"><div><img src="fiap.webp" alt="FIAP"></div>SHORTLIST</div>
 </main>
 <footer><span>Natalia Marce · Proyecto conceptual</span><a href="https://vimeo.com/1236022699" target="_blank" rel="noopener">Ver en Vimeo ↗</a></footer>
   <script>
