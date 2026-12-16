@@ -15,9 +15,7 @@ a:hover,button:hover{color:#bcff00}
 picture,img,iframe,.board{display:block;width:100%;border:0}
 picture,iframe{aspect-ratio:16/9}
 picture img{height:100%;object-fit:cover}
-.pair,.mix{display:grid;grid-template-columns:1fr 1fr}
-.mix{grid-template-columns:4fr 3fr}
-.mix>picture{aspect-ratio:576/486}
+.pair{display:grid;grid-template-columns:1fr 1fr}
 .board{cursor:zoom-in}
 .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.4vw,18px);padding:clamp(20px,3vw,36px) 2%;background:#10120f}
 .steps figure{margin:0}
@@ -29,7 +27,7 @@ picture img{height:100%;object-fit:cover}
 .award div{width:clamp(100px,12vw,150px);aspect-ratio:540/680;overflow:hidden;margin:0 auto 20px}
 .award img{width:292.5926%;transform:translate(-34.81%,-5.53%)}
 @media(max-width:640px){.steps{grid-template-columns:1fr;gap:26px;padding:24px 5%}}
-@media(max-width:640px){.mix,.voice{display:block}.award{padding:12% 0}footer{font-size:11px}}
+@media(max-width:640px){.voice{display:block}.award{padding:12% 0}footer{font-size:11px}}
 </style>
 </head>
 <body>
@@ -64,18 +62,6 @@ picture img{height:100%;object-fit:cover}
 <source media="(prefers-reduced-motion: reduce)" srcset="mapa.jpg">
 <img src="mapa.webp" alt="El mapa de la Grieta conecta jugadores de distintos países.">
 </picture>
-<div class="mix">
-<picture class="loop">
-<source media="(prefers-reduced-motion: reduce)" srcset="01-activa-y-elige.webp">
-<img src="01-activa-y-elige.gif" alt="Elige portugués y conéctate a São Paulo con Duo VPN.">
-</picture><div><picture class="loop">
-<source media="(prefers-reduced-motion: reduce)" srcset="seleccion.jpg">
-<img src="seleccion.webp" alt="Selección de campeones.">
-</picture><picture class="loop">
-<source media="(prefers-reduced-motion: reduce)" srcset="03-juega-en-otro-idioma.webp">
-<img src="03-juega-en-otro-idioma.gif" alt="El equipo defiende una torre.">
-</picture>
-</div></div>
 <div class="pair">
 <picture class="loop">
 <source media="(prefers-reduced-motion: reduce)" srcset="brasil.jpg">
