@@ -73,9 +73,9 @@
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
             
             <!-- Project 1: DUO VPN - DUOLINGO -->
-            <div onclick="openProjectModal('duolingo')" class="project-card group relative bg-cardbg overflow-hidden cursor-pointer rounded-sm aspect-[16/10] md:aspect-[16/11] flex flex-col justify-end border border-neutral-800/80 shadow-2xl">
+            <a href="duo-vpn/" class="project-card group relative bg-cardbg overflow-hidden cursor-pointer rounded-sm aspect-[16/10] md:aspect-[16/11] flex flex-col justify-end border border-neutral-800/80 shadow-2xl">
                 <div class="absolute inset-0 w-full h-full overflow-hidden">
-                    <img src="https://res.cloudinary.com/nibm0dbr/image/upload/v1793206747/Board_Inside_1.jpg" alt="Duo VPN - Duolingo" class="w-full h-full object-cover object-center filter brightness-90 group-hover:brightness-100">
+                    <img src="duo-vpn/duo-vpn-hero.webp" alt="" class="w-full h-full object-cover object-center filter brightness-90 group-hover:brightness-100">
                 </div>
                 <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-80 group-hover:opacity-90 transition-opacity"></div>
                 
@@ -88,7 +88,7 @@
                     <span class="text-xs uppercase tracking-widest text-neutral-400 font-medium mb-1">Duolingo</span>
                     <h3 class="project-title-font text-2xl md:text-4xl font-bold text-white tracking-wide">DUO VPN</h3>
                 </div>
-            </div>
+            </a>
 
             <!-- Project 2: STORIA WAVES - DISNEY -->
             <div onclick="openProjectModal('disney')" class="project-card group relative bg-cardbg overflow-hidden cursor-pointer rounded-sm aspect-[16/10] md:aspect-[16/11] flex flex-col justify-end border border-neutral-800/80 shadow-2xl">
@@ -211,14 +211,6 @@
     <script>
         // Project Data Structure
         const projectsData = {
-            duolingo: {
-                client: "Duolingo",
-                title: "DUO VPN",
-                festival: "Shortlist FIAP Estudiantes",
-                description: "Cuando la única forma de seguir aprendiendo un idioma bloqueado o acceder a contenidos globales es saltarse las barreras digitales. Duo VPN convierte la app de idiomas en la herramienta definitiva para navegar sin fronteras, haciendo que practicar vocabulario sea también sinónimo de libertad.",
-                vimeoId: "1236022699",
-                boardUrl: "https://res.cloudinary.com/mtjqlf2y/image/upload/v1792017421/DUO_VPN.png"
-            },
             disney: {
                 client: "Disney",
                 title: "STORIA WAVES",
