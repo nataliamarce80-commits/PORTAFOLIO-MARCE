@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StorIA Waves · Natalia Marce</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#030810;color:#f5f5ef;font:14px Arial,sans-serif}
+main,nav,footer{max-width:1200px;margin:auto}
+nav,footer{display:flex;justify-content:space-between;align-items:center;padding:16px clamp(12px,2vw,24px);font-size:12px;color:#bcbeba}
+a,button{color:inherit;text-decoration:none}
+button{background:none;border:none;padding:0;font:inherit;cursor:pointer}
+a:hover,button:hover{color:#a9e7ff}
+picture,img,iframe,.board{display:block;width:100%;border:0}
+picture,iframe{aspect-ratio:16/9}
+picture img{height:100%;object-fit:cover}
+.pair,.mix{display:grid;grid-template-columns:1fr 1fr}
+.mix{grid-template-columns:4fr 3fr}
+.mix>picture{aspect-ratio:576/486}
+.board{cursor:zoom-in}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.4vw,18px);padding:clamp(20px,3vw,36px) 2%;background:#091525}
+.steps figure{margin:0}
+.steps span{display:block;color:#91dbff;font:clamp(10px,1vw,13px) monospace;letter-spacing:.065em;margin-bottom:12px}
+.steps picture{aspect-ratio:16/10;background:#090b09;outline:1px solid #263b50}
+.steps img{object-fit:contain}
+.steps figcaption{margin-top:12px;font:700 clamp(16px,1.9vw,24px)/1.15 system-ui,sans-serif;letter-spacing:-.03em}
+main picture{aspect-ratio:1920/966}
+.steps picture{aspect-ratio:1920/966;background:#091525}
+.award{text-align:center;padding:clamp(48px,7vw,90px) 16px;background:#000;color:#fff}
+.award .statue{width:clamp(110px,16vw,185px);height:auto;margin:0 auto 24px}
+.award .clio{width:clamp(150px,19vw,225px);height:auto;margin:0 auto 20px}
+.award p{margin:0;text-transform:uppercase;letter-spacing:.26em;font-size:15px}
+@media(max-width:640px){.steps{grid-template-columns:1fr;gap:26px;padding:24px 5%}}
+</style>
+</head>
+<body>
+<nav><a href="../#work">← Portafolio</a><button class="motion-toggle" hidden></button></nav>
+<main aria-label="StorIA Waves">
+<picture class="loop">
+  <source media="(prefers-reduced-motion: reduce)" srcset="portada.jpg">
+  <img src="portada.webp" alt="Disney · StorIA Waves · Magic can be heard, too">
+</picture>
+<iframe src="https://player.vimeo.com/video/1236012512?autoplay=0&amp;title=0&amp;byline=0&amp;portrait=0" title="Videocaso de StorIA Waves en Vimeo" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe>
+<div class="steps">
+<figure><span>01 / ADAPTACIÓN</span><picture class="loop">
+  <source media="(prefers-reduced-motion: reduce)" srcset="ondas.jpg">
+  <img src="ondas.webp" alt="Una escena se transforma en una onda de audio.">
+</picture><figcaption>De película a cuento sonoro</figcaption></figure>
+<figure><span>02 / LENGUAS LOCALES</span><picture class="loop">
+  <source media="(prefers-reduced-motion: reduce)" srcset="idiomas.jpg">
+  <img src="idiomas.webp" alt="Cuentos adaptados al quechua y al aimara.">
+</picture><figcaption>Cada cuento en su idioma</figcaption></figure>
+<figure><span>03 / RADIO</span><picture class="loop">
+  <source media="(prefers-reduced-motion: reduce)" srcset="radio.jpg">
+  <img src="radio.webp" alt="Una escena animada acompaña la difusión de los relatos por radio.">
+</picture><figcaption>La magia llega por radio</figcaption></figure>
+</div>
+<picture class="loop">
+  <source media="(prefers-reduced-motion: reduce)" srcset="comunidad.jpg">
+  <img src="comunidad.webp" alt="Vista aérea de una comunidad rural entre montañas.">
+</picture>
+<div class="pair">
+<picture class="loop">
+  <source media="(prefers-reduced-motion: reduce)" srcset="escucha.jpg">
+  <img src="escucha.webp" alt="Dos niños escuchan el cuento.">
+</picture>
+<picture class="loop">
+  <source media="(prefers-reduced-motion: reduce)" srcset="imaginacion.jpg">
+  <img src="imaginacion.webp" alt="Una escena de animación cobra vida en el relato sonoro.">
+</picture>
+</div>
+<a class="board" href="board.webp" target="_blank" rel="noopener"><img src="board.webp" alt="Ampliar el board de la propuesta conceptual StorIA Waves."></a>
+<div class="award">
+<img class="statue" src="clio-plata.webp" alt="">
+<img class="clio" src="clio-entertainment.webp" alt="Clio Entertainment">
+<p>Plata</p>
+</div>
+</main>
+<footer><span>Natalia Marce · Proyecto conceptual</span><a href="https://vimeo.com/1236012512" target="_blank" rel="noopener">Ver en Vimeo ↗</a></footer>
+<script>
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const motionToggle = document.querySelector('.motion-toggle');
+    const stills = document.querySelectorAll('.loop source');
+
+    function setPaused(paused) {
+      for (const still of stills) {
+        still.media = paused ? 'all' : 'not all';
+      }
+      motionToggle.dataset.paused = String(paused);
+      motionToggle.textContent = paused ? 'Reanudar animaciones' : 'Pausar animaciones';
+    }
+
+    setPaused(motion.matches);
+    motionToggle.hidden = false;
+    motionToggle.addEventListener('click', () => setPaused(motionToggle.dataset.paused !== 'true'));
+    motion.addEventListener('change', event => setPaused(event.matches));
+  </script>
+</body>
+</html>
