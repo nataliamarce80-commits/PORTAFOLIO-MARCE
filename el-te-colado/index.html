@@ -23,9 +23,18 @@ picture img{height:100%;object-fit:cover}
  .steps picture{outline:1px solid #ffffff18}
 .steps figcaption{margin-top:12px;font:700 clamp(16px,1.7vw,22px)/1.18 system-ui,sans-serif;letter-spacing:-.03em}
 .award{text-align:center;padding:clamp(50px,8vw,100px) 16px;background:#000;color:#fff}
-.award strong{display:block;font:900 clamp(42px,7vw,86px)/1.1 system-ui,sans-serif;letter-spacing:-.06em}
-.award small{display:block;font-size:clamp(12px,1.3vw,16px);letter-spacing:.08em;margin-top:8px}
-.award p{margin:22px 0 0;text-transform:uppercase;letter-spacing:.26em;font-size:14px;color:#ffdf48}
+.award .festival-logo {
+  display: block;
+  width: min(185px, 62vw);
+  margin: 0 auto;
+  overflow: hidden;
+}
+.award p {
+  margin: 24px 0 0;
+  font-size: 14px;
+  letter-spacing: .26em;
+  text-indent: .26em;
+}
 @media(max-width:640px){.steps,.pair{grid-template-columns:1fr}.steps{gap:26px;padding:24px 5%}}
 </style>
 </head>
@@ -72,7 +81,17 @@ picture img{height:100%;object-fit:cover}
 </picture>
 </div>
 <a class="board" href="https://res.cloudinary.com/nibm0dbr/image/upload/v1793208222/McColins_BoardFinal.jpg.jpg" target="_blank" rel="noopener"><img src="https://res.cloudinary.com/nibm0dbr/image/upload/v1793208222/McColins_BoardFinal.jpg.jpg" alt="Ampliar el board de El Té Colado"></a>
-<div class="award"><strong>Bloom Festival</strong><p>Shortlist</p></div>
+<div class="award">
+  <svg class="festival-logo" viewBox="24 18 366 347" role="img" aria-label="Bloom Creative Festival">
+    <defs>
+      <filter id="logo-transparente" color-interpolation-filters="sRGB">
+        <feColorMatrix type="matrix" values="1 0 0 0 1  0 0 0 0 1  0 0 0 0 1  2.65 0 0 0 -1.19"/>
+      </filter>
+    </defs>
+    <image href="bloom.webp" width="414" height="375" filter="url(#logo-transparente)"/>
+  </svg>
+  <p>SHORTLIST</p>
+</div>
 </main>
 <footer><span>Natalia Marce · Proyecto conceptual</span><a href="https://vimeo.com/1240355187" target="_blank" rel="noopener">Ver en Vimeo ↗</a></footer>
 <script>
