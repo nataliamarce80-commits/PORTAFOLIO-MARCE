@@ -3,164 +3,310 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Duo VPN. Una propuesta creativa que convierte partidas de League of Legends en oportunidades para practicar idiomas con Duolingo.">
+  <meta name="description" content="Duo VPN. Una propuesta creativa de Duolingo y League of Legends para practicar idiomas durante la partida.">
   <title>Duo VPN | Natalia Marce</title>
   <style>
     :root {
       color-scheme: dark;
-      --bg: #101210;
-      --panel: #181c16;
-      --text: #f5f5eb;
-      --muted: #bec5b6;
-      --acid: #ceff35;
-      --line: #363e31;
-      --gutter: clamp(20px, 5vw, 80px);
+      --background: #101210;
+      --text: #f6f6eb;
+      --muted: #b8bfaf;
+      --lime: #cdff38;
+      --gold: #d3b97a;
+      --line: #373d31;
+      --gutter: clamp(16px, 4vw, 64px);
       font-family: system-ui, sans-serif;
-      background: var(--bg);
+      background: var(--background);
       color: var(--text);
-      scroll-behavior: smooth;
     }
     * { box-sizing: border-box; }
-    body { margin: 0; }
-    h1, h2, h3, p, figure { margin: 0; }
-    a { color: inherit; text-underline-offset: .22em; }
-    a:focus-visible, video:focus-visible { outline: 2px solid var(--acid); outline-offset: 4px; }
-    img, video { display: block; width: 100%; height: auto; }
-    .wrap { width: min(100%, 1440px); margin-inline: auto; padding-inline: var(--gutter); }
-    .meta { font: 650 .78rem/1.4 ui-monospace, monospace; letter-spacing: .12em; text-transform: uppercase; }
-    .header { border-bottom: 1px solid var(--line); }
-    .header .wrap { display: flex; justify-content: space-between; gap: 1rem; align-items: center; min-height: 58px; }
-    .header a { text-decoration: none; }
-    .header span { color: var(--muted); }
-    .hero {
+    body, h1, h2, h3, p, figure { margin: 0; }
+    a { color: inherit; text-underline-offset: .25em; }
+    a:focus-visible, button:focus-visible, iframe:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 4px;
+    }
+    img, iframe { display: block; width: 100%; }
+    img { height: auto; }
+    .shell { width: min(100%, 1480px); margin-inline: auto; padding-inline: var(--gutter); }
+    .meta {
+      font: 650 .75rem/1.45 ui-monospace, monospace;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    .header .shell {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      min-height: 58px;
+    }
+    .header span { color: var(--muted); text-align: right; }
+    .cover { position: relative; background: #141715; }
+    .cover img { aspect-ratio: 16 / 8.4; object-fit: cover; }
+    .cover::after {
+      content: '';
+      position: absolute;
+      inset: auto 0 0;
+      height: 36%;
+      background: linear-gradient(transparent, #080a09eb);
+      pointer-events: none;
+    }
+    .cover-line {
+      position: absolute;
+      z-index: 1;
+      inset: auto 0 6%;
+      text-align: center;
+      padding-inline: clamp(12px, 4vw, 60px);
+      font-size: clamp(.95rem, 2.3vw, 2rem);
+      font-weight: 720;
+      line-height: 1.12;
+      text-wrap: balance;
+    }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+    .case { border-top: 2px solid var(--lime); }
+    .case iframe {
+      background: #080a08 url('duo-vpn-poster.webp') center / cover;
+      aspect-ratio: 16 / 9;
+      border: 0;
+    }
+    .case figcaption {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 4px 18px;
+      padding: 13px 0;
+      border-bottom: 1px solid var(--line);
+      color: var(--muted);
+    }
+    .case figcaption a { color: var(--gold); }
+    .intro {
       display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, .78fr);
       align-items: end;
-      min-height: clamp(480px, 49vw, 710px);
-      background: linear-gradient(90deg, #0c100cea 0%, #10121088 55%, #1012100f 100%),
-                  linear-gradient(0deg, #101210 0%, transparent 46%),
-                  url('duo-vpn-hero.webp') center 45% / cover;
-      padding: 72px 0 59px;
+      gap: clamp(18px, 7vw, 105px);
+      padding: clamp(42px, 7vw, 100px) clamp(4px, 2vw, 34px);
     }
-    .hero .meta { color: var(--acid); }
-    .recognition { display: inline-block; margin-top: 18px; }
-    h1 {
-      color: var(--acid);
-      font-family: Impact, 'Arial Black', system-ui, sans-serif;
-      font-weight: 900;
-      font-size: clamp(4.4rem, 17vw, 14rem);
-      line-height: .85;
-      letter-spacing: -.055em;
-      margin: 18px 0 20px -.035em;
+    .intro h2, .feature h2, .award h2 {
+      font-size: clamp(2.65rem, 6vw, 5.9rem);
+      font-weight: 850;
+      letter-spacing: -.077em;
+      line-height: .88;
+      max-width: 14ch;
+      text-wrap: balance;
     }
-    .hero p { max-width: 24ch; font-size: clamp(1.3rem, 3vw, 2.25rem); line-height: 1.13; font-weight: 700; letter-spacing: -.03em; }
-    .case-label { display: flex; justify-content: space-between; align-items: center; gap: .8rem; padding: 13px 16px; border: 1px solid var(--line); border-bottom: 0; color: var(--acid); }
-    .case-label span:last-child { color: var(--muted); text-align: right; }
-    .case iframe { display: block; width: 100%; background: #080a08 url("duo-vpn-poster.webp") center / cover; aspect-ratio: 16 / 9; border: 1px solid var(--line); }
-    .intro { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 7vw, 100px); padding-block: clamp(55px, 9vw, 125px); }
-    h2 { font-size: clamp(2.25rem, 5.2vw, 5rem); letter-spacing: -.072em; line-height: .93; max-width: 16ch; }
-    .intro p, .step p { font-size: clamp(1rem, 1.65vw, 1.29rem); color: var(--muted); line-height: 1.56; }
-    .intro p + p { margin-top: 1em; }
-    .intro strong { color: var(--text); }
-    .mechanic { border-block: 1px solid var(--line); background: var(--panel); padding-block: clamp(48px, 7vw, 96px); }
-    .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 2vw, 30px); margin-top: 30px; }
-    .step { min-width: 0; border-top: 1px solid var(--line); padding-top: 12px; }
-    .step video { aspect-ratio: 16 / 10; object-fit: contain; background: #0b0e0a; border: 1px solid var(--line); }
-    .step .meta { color: var(--acid); display: block; padding-bottom: 10px; }
-    .step h3 { margin: 14px 0 6px; font-size: clamp(1.18rem, 2vw, 1.6rem); line-height: 1.1; letter-spacing: -.035em; }
-    .step p { font-size: 1rem; }
-    .board { padding-block: clamp(56px, 8vw, 108px); }
-    .board-head { display: flex; justify-content: space-between; gap: 1rem; align-items: end; margin-bottom: 20px; }
-    .board-head a { color: var(--acid); }
-    .board img { border: 1px solid var(--line); }
-    .board figcaption { color: var(--muted); margin-top: 12px; max-width: 66ch; font-size: .89rem; line-height: 1.45; }
-    footer { padding-block: 24px; border-top: 1px solid var(--line); color: var(--muted); }
+    .intro p, .feature p, .scene p {
+      font-size: clamp(1rem, 1.5vw, 1.26rem);
+      line-height: 1.5;
+    }
+    .intro p { color: var(--muted); max-width: 45ch; }
+    .motion-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 16px;
+      flex-wrap: wrap;
+      padding: 0 0 10px;
+    }
+    .motion-bar > span { color: var(--gold); }
+    .motion-toggle {
+      border: 1px solid #747d68;
+      border-radius: 2px;
+      min-height: 32px;
+      background: transparent;
+      color: var(--text);
+      padding: 4px 9px;
+      cursor: pointer;
+      font: inherit;
+      font-size: .76rem;
+    }
+    .feature {
+      display: grid;
+      grid-template-columns: minmax(0, .86fr) minmax(0, 1fr);
+      min-width: 0;
+      background: var(--lime);
+      color: #161c0a;
+      border-bottom: 3px solid #0b100c;
+    }
+    .feature-copy {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: clamp(12px, 2.1vw, 30px);
+      padding: clamp(26px, 5vw, 76px);
+    }
+    .feature p { max-width: 32ch; }
+    .feature figure { min-width: 0; background: #202619; }
+    .feature picture, .feature img { height: 100%; }
+    .feature img { aspect-ratio: 32 / 27; object-fit: cover; }
+    .montage {
+      display: grid;
+      grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+      gap: 3px;
+      background: #0b100c;
+    }
+    .scene { min-width: 0; background: #181e17; }
+    .scene img { aspect-ratio: 16 / 9; object-fit: cover; }
+    .scene figcaption {
+      display: grid;
+      gap: 6px;
+      padding: clamp(18px, 3vw, 40px);
+      border-top: 1px solid #414938;
+    }
+    .scene .meta { color: var(--gold); }
+    .scene h3 { font-size: clamp(1.42rem, 3.1vw, 2.85rem); line-height: 1; letter-spacing: -.048em; }
+    .scene p { color: #c6cdbf; max-width: 37ch; }
+    .board { padding-block: clamp(38px, 6vw, 84px) clamp(24px, 4vw, 52px); }
+    .board-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+      margin-bottom: 12px;
+    }
+    .board-header h2 { font-size: clamp(1.35rem, 2.7vw, 2.5rem); letter-spacing: -.04em; }
+    .board-header a { color: var(--gold); }
+    .board figcaption { margin-top: 10px; color: var(--muted); font-size: .83rem; line-height: 1.45; }
+    .award {
+      display: grid;
+      align-content: end;
+      min-height: clamp(235px, 37vw, 485px);
+      padding: clamp(24px, 5vw, 72px);
+      background: linear-gradient(90deg, #11170cf5, #11170c25),
+                  linear-gradient(0deg, #11170cbf, transparent),
+                  url('duo-vpn-hero.webp') center 42% / cover;
+      border-top: 1px solid var(--gold);
+    }
+    .award .meta { margin-bottom: 10px; color: var(--gold); }
+    .award h2 { color: var(--lime); }
+    footer { padding: 19px 0 28px; color: var(--muted); }
     @media (max-width: 720px) {
-      .hero { background-position: 60% center; min-height: 435px; padding-bottom: 35px; }
-      .intro, .steps { grid-template-columns: 1fr; }
-      .steps { gap: 26px; }
-      .step video { aspect-ratio: 16 / 9; }
-      .board-head { align-items: start; flex-direction: column; }
+      .cover img { aspect-ratio: 16 / 10; }
+      .cover-line { position: relative; inset: auto; background: #080a09; padding: 0 12px 14px; }
+      .cover::after { display: none; }
+      .intro, .feature, .montage { grid-template-columns: minmax(0, 1fr); }
+      .feature img { max-height: 500px; object-fit: contain; }
     }
-    @media (prefers-reduced-motion: reduce) { :root { scroll-behavior: auto; } }
   </style>
 </head>
 <body>
   <header class="header">
-    <div class="wrap meta">
+    <div class="shell meta">
       <a href="../#work">← Portafolio</a>
-      <span>Proyecto conceptual</span>
+      <span>Duolingo × League of Legends</span>
     </div>
   </header>
-  <main id="inicio">
-    <section class="hero" aria-labelledby="titulo">
-      <div class="wrap">
-        <p class="meta">Duolingo × League of Legends</p>
-        <h1 id="titulo">DUO VPN</h1>
-        <p>El primer intercambio cultural que se gana en la Grieta.</p>
-        <span class="meta recognition">Shortlist FIAP Estudiantes</span>
-      </div>
+
+  <main class="shell">
+    <section class="cover" aria-labelledby="titulo">
+      <h1 id="titulo" class="sr-only">Duo VPN</h1>
+      <img src="duo-vpn-poster.webp" width="1440" height="810" fetchpriority="high" alt="">
+      <p class="cover-line">El primer intercambio cultural que se gana en la Grieta.</p>
     </section>
 
-    <figure class="wrap case">
-      <figcaption class="case-label meta"><span>Videocaso</span><span>01:34</span></figcaption>
-      <iframe src="https://player.vimeo.com/video/1236022699?autoplay=0&amp;title=0&amp;byline=0&amp;portrait=0" title="Videocaso de Duo VPN en Vimeo" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe>
+    <figure class="case">
+      <iframe src="https://player.vimeo.com/video/1236022699?autoplay=0&amp;title=0&amp;byline=0&amp;portrait=0" title="Videocaso de Duo VPN en Vimeo" loading="lazy" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe>
+      <figcaption class="meta">
+        <span>Videocaso · 01:34</span>
+        <a href="https://vimeo.com/1236022699" target="_blank" rel="noopener">Ver en Vimeo ↗</a>
+      </figcaption>
     </figure>
 
-    <section class="wrap intro" aria-labelledby="idea">
-      <h2 id="idea">La práctica empieza en la partida.</h2>
-      <div>
-        <p>Es fácil dejar pasar una lección de idiomas. Una partida con tu equipo es otra historia.</p>
-        <p><strong>Duo VPN</strong> propone llevar Duolingo al cliente de League of Legends. Eliges el idioma que estás aprendiendo y el juego te empareja con hablantes nativos para que practiques mientras coordinas con tu equipo por voz.</p>
-      </div>
+    <section class="intro" aria-labelledby="idea">
+      <h2 id="idea">La partida es la práctica.</h2>
+      <p>Si ya vas a pasar la noche en la Grieta, ¿por qué no jugar en el idioma que estás aprendiendo? Duo VPN propone elegir ese idioma dentro de League of Legends y entrar a una partida con hablantes nativos.</p>
     </section>
 
-    <section class="mechanic" aria-labelledby="dinamica">
-      <div class="wrap">
-        <h2 id="dinamica">Cómo se juega</h2>
-        <div class="steps">
-          <article class="step">
-            <span class="meta">01 / Conexión</span>
-            <video controls muted loop playsinline preload="none" poster="01-activa-y-elige.webp" aria-label="Demostración del selector de idioma">
-              <source src="01-activa-y-elige.mp4" type="video/mp4">
-            </video>
-            <h3>Activa Duo VPN.</h3>
-            <p>Abre el selector en el cliente y elige el idioma que quieres practicar.</p>
-          </article>
-          <article class="step">
-            <span class="meta">02 / Chat de voz</span>
-            <video controls muted loop playsinline preload="none" poster="02-habla-con-tu-equipo.webp" aria-label="Demostración del chat de voz dentro del juego">
-              <source src="02-habla-con-tu-equipo.mp4" type="video/mp4">
-            </video>
-            <h3>Habla con tu equipo.</h3>
-            <p>Entra a una partida con hablantes nativos y coordina las jugadas por voz.</p>
-          </article>
-          <article class="step">
-            <span class="meta">03 / Partida</span>
-            <video controls muted loop playsinline preload="none" poster="03-juega-en-otro-idioma.webp" aria-label="Escena de juego en la Grieta">
-              <source src="03-juega-en-otro-idioma.mp4" type="video/mp4">
-            </video>
-            <h3>Juega en otro idioma.</h3>
-            <p>Pedir ayuda, avisar de un ataque o defender una torre se vuelve parte de la práctica.</p>
-          </article>
+    <section aria-labelledby="dinamica">
+      <div class="motion-bar">
+        <span class="meta">Así funciona Duo VPN</span>
+        <button class="motion-toggle" type="button" hidden>Pausar animaciones</button>
+      </div>
+
+      <article class="feature">
+        <div class="feature-copy">
+          <h2 id="dinamica">Cambia de idioma. Sigue en partida.</h2>
+          <p>Activa Duo VPN en el cliente y elige el idioma que quieres practicar.</p>
         </div>
+        <figure>
+          <picture class="loop">
+            <source media="(prefers-reduced-motion: reduce)" srcset="01-activa-y-elige.webp">
+            <img src="01-activa-y-elige.gif" width="576" height="486" loading="lazy" alt="El selector de Duo VPN se activa y confirma la conexión a São Paulo para jugar en portugués.">
+          </picture>
+        </figure>
+      </article>
+
+      <div class="montage">
+        <figure class="scene">
+          <picture class="loop">
+            <source media="(prefers-reduced-motion: reduce)" srcset="02-habla-con-tu-equipo.webp">
+            <img src="02-habla-con-tu-equipo.gif" width="576" height="324" loading="lazy" alt="Dos jugadores intercambian llamadas por el chat de voz durante la partida.">
+          </picture>
+          <figcaption>
+            <span class="meta">Chat de voz</span>
+            <h3>Habla con tu equipo.</h3>
+            <p>Coordina jugadas con hablantes nativos mientras juegas.</p>
+          </figcaption>
+        </figure>
+        <figure class="scene">
+          <picture class="loop">
+            <source media="(prefers-reduced-motion: reduce)" srcset="03-juega-en-otro-idioma.webp">
+            <img src="03-juega-en-otro-idioma.gif" width="576" height="324" loading="lazy" alt="El equipo se reúne en la Grieta para defender una torre.">
+          </picture>
+          <figcaption>
+            <span class="meta">En la Grieta</span>
+            <h3>Pide ayuda. Lanza un ataque.</h3>
+            <p>Cada aviso es una oportunidad de usar el idioma en una conversación real.</p>
+          </figcaption>
+        </figure>
       </div>
     </section>
 
-    <section class="wrap board" aria-labelledby="board">
-      <div class="board-head">
+    <section class="board" aria-labelledby="board">
+      <div class="board-header">
         <h2 id="board">Board del caso</h2>
-        <a class="meta" href="duo-vpn-board.webp" target="_blank" rel="noopener">Ver a tamaño completo ↗</a>
+        <a class="meta" href="duo-vpn-board.webp" target="_blank" rel="noopener">Ampliar board ↗</a>
       </div>
       <figure>
-        <a href="duo-vpn-board.webp" target="_blank" rel="noopener">
-          <img src="duo-vpn-board.webp" width="2048" height="1283" loading="lazy" alt="Board original de Duo VPN con el contexto, la idea y tres pantallas que muestran la activación, el selector de idioma y la partida.">
-        </a>
-        <figcaption>Las cifras del board y del videocaso se muestran como parte de la propuesta conceptual.</figcaption>
+        <img src="duo-vpn-board.webp" width="2048" height="1283" loading="lazy" alt="Board de Duo VPN con el contexto, la idea y el recorrido desde la activación hasta la partida.">
+        <figcaption>Proyecto conceptual. Las cifras pertenecen a la propuesta original.</figcaption>
       </figure>
     </section>
+
+    <section class="award" aria-labelledby="reconocimiento">
+      <p class="meta">Reconocimiento</p>
+      <h2 id="reconocimiento">Shortlist FIAP Estudiantes</h2>
+    </section>
+    <footer class="meta">Natalia Marce · Portafolio creativo</footer>
   </main>
-  <footer>
-    <div class="wrap meta">Natalia Marce · Portafolio creativo</div>
-  </footer>
+
+  <script>
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const motionToggle = document.querySelector('.motion-toggle');
+    const stills = document.querySelectorAll('.loop source');
+
+    function setPaused(paused) {
+      for (const still of stills) {
+        still.media = paused ? 'all' : 'not all';
+      }
+      motionToggle.dataset.paused = String(paused);
+      motionToggle.textContent = paused ? 'Reanudar animaciones' : 'Pausar animaciones';
+    }
+
+    setPaused(motion.matches);
+    motionToggle.hidden = false;
+    motionToggle.addEventListener('click', () => setPaused(motionToggle.dataset.paused !== 'true'));
+    motion.addEventListener('change', event => setPaused(event.matches));
+  </script>
 </body>
 </html>
