@@ -183,85 +183,43 @@
       display: block;
     }
   </style>
-</head>
+<link rel="stylesheet" href="marce.css"></head>
 <body>
 <!-- Google Tag Manager (noscript) -->
   <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MC3FL2ZR"
   height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <!-- End Google Tag Manager (noscript) -->
   
-  <header class="hero">
-    <img src="img/avatar.png" class="avatar" alt="Avatar Natalia Marce" onerror="this.src='https://placehold.co/70x70/222/fff?text=NM'">
-    <h1>NATALIA MARCE</h1>
-
-    <nav class="menu">
-      <a href="index.html" class="active">WORK</a>
-    </nav>
-
-    <div class="social-links-header">
-      <a href="mailto:nataliamarce39@gmail.com" title="Email">
-        <i class="fa-solid fa-envelope text-lg text-neutral-400 hover:text-white"></i>
-      </a>
-      <a href="https://www.instagram.com/marce.docx/" target="_blank" title="Instagram">
-        <i class="fa-brands fa-instagram text-lg text-neutral-400 hover:text-white"></i>
-      </a>
-      <a href="https://www.linkedin.com/in/natalia-marce-hidalgo-754200222/" target="_blank" title="LinkedIn">
-        <i class="fa-brands fa-linkedin-in text-lg text-neutral-400 hover:text-white"></i>
-      </a>
-    </div>
-  </header>
-
-<main class="project-page">
+  <div class="nmbar" role="navigation" aria-label="Principal"><div class="nminner">
+<a href="./#work" >Work</a>
+<a href="proyecto5.html" aria-current="page">About</a>
+<details><summary>Contact</summary><div class="nmpop"><a href="mailto:nataliamarce8@gmail.com">nataliamarce8@gmail.com</a><a href="https://www.linkedin.com/in/natalia-marce-hidalgo-754200222/" target="_blank" rel="noopener">LinkedIn ↗</a><a href="https://www.instagram.com/natt.doc/" target="_blank" rel="noopener">Instagram ↗</a></div></details>
+<a class="nmlogo" href="./#work">Natalia Marce</a></div></div>
+<script>(()=>{const contact=document.querySelector('.nmbar details');document.addEventListener('click',e=>{if(!contact.contains(e.target))contact.open=false});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&contact.open){contact.open=false;contact.querySelector('summary').focus()}})})()</script>
+<main class="project-page nm-about">
   <div class="content-wrapper">
-    <h2 class="project-title">MARCE - (YO)</h2>
-    
-    <p class="intro-game">
-      Hola, soy Marce (estudiante de publicidad y redactora junior). Si llegaste hasta aquí, espero que al menos hayas visto un par de mis proyectos. 
-      Este jueguito está aquí para robarte unos segundos… y, con suerte, hacer que me recuerdes como la chica del jueguito.
-    </p>
-
-    <canvas id="gameCanvas" width="800" height="300"></canvas>
-    <p class="hint">Presiona ESPACIO o TOCA EL JUEGO para saltar</p>
-
-    <p class="intro-game">
-      Aparte de publicidad, me gusta meterme a diseñar cosas digitales. A veces soluciones… a veces no tanto. 
-      Hice un Tinder presidencial y logré sacar data de 400 personas; no es mucho, pero es trabajo honesto.
-      <br><br>
-      En mi antiguo trabajo armé una web para pedidos porque todo vivía en Excel y era un caos. Para lograrlo, hablé con varias áreas y terminé sintiéndome como Nick Fury, pero reclutando necesidades en vez de Avengers. 
-      <br><br>
-      <strong>Aquí puedes ver un chismear sobre ambos:</strong>
-    </p>
-
-    <section class="mini-grid">
-      <div class="mini-card">
-        <img src="img/match-electoral.png" alt="Match Electoral" onerror="this.src='https://placehold.co/400x200/222/fff?text=Match+Electoral'">
-        <div class="mini-info">
-          <h3>Match Electoral 2026</h3>
-          <p>https://matchelectoral.netlify.app/</p>
-        </div>
-      </div>
-
-      <div class="mini-card">
-        <img src="img/sistema-pedidos.png" alt="Sistema de Gestión" onerror="this.src='https://placehold.co/400x200/222/fff?text=Sistema+Pedidos'">
-        <div class="mini-info">
-          <h3>Sistema de pedidos</h3>
-          <p>https://listaproductos-dialex.netlify.app/</p>
-        </div>
-      </div>
-    </section>
-
-    <div class="personal-info">
-      <p class="intro-game">
-        Fan del anime, la animación y nadar. En mis ratos libres me gusta sumarme a voluntariados (Pride, KP Wasi, Banco de Alimentos, OEECSA). Te dejo mi Instagram por acá:<strong> (Da click a la imagen):</strong>
-      </p>
-      
-      <a href="https://www.instagram.com/natt.doc/" target="_blank" class="ig-screenshot-link">
-        <img src="img/captura-ig.png" alt="Captura de pantalla de perfil de Instagram @natt.doc" class="ig-screenshot" onerror="this.src='https://placehold.co/340x400/222/fff?text=Instagram+Preview'">
+    <h1 class="project-title">Hola, soy Marce.</h1>
+    <p class="intro-game">Soy redactora creativa Jr. en Flint. Escribo para marcas como Chili’s, Pizza Hut y Burger King. Con mi equipo ganamos plata en Clio Entertainment por <a style="color:white;text-decoration:underline" href="storia-waves/">StorIA Waves</a>.</p>
+    <p class="intro-game">También me gusta programar. Podría contarte más, pero ahí viene el Chosicano.</p>
+    <canvas id="gameCanvas" width="800" height="300" tabindex="0" aria-label="Salta el Chosicano con la barra espaciadora o tocando el juego"></canvas>
+    <p class="hint">Presiona ESPACIO o toca el juego para saltar.</p>
+    <h2 class="side-title">También hago cosas fuera de la agencia.</h2>
+    <section class="mini-grid" aria-label="Proyectos digitales">
+      <a href="https://matchelectoral.netlify.app/" class="mini-card" target="_blank" rel="noopener">
+        <img src="img/match-electoral.png" alt="Match Electoral">
+        <div class="mini-info"><h3>Match Electoral 2026 ↗</h3><p>¿Y si elegir candidato se pareciera a hacer match? Armé un Tinder presidencial y 400 personas lo probaron.</p></div>
       </a>
+      <a href="https://listaproductos-dialex.netlify.app/" class="mini-card" target="_blank" rel="noopener">
+        <img src="img/sistema-pedidos.png" alt="Sistema de pedidos de Grupo Dialex">
+        <div class="mini-info"><h3>Pedidos para Dialex ↗</h3><p>En mi antiguo trabajo, todos los pedidos vivían en un Excel. Hablé con las áreas que lo usaban y armé una web para poner orden.</p></div>
+      </a>
+    </section>
+    <div class="personal-info">
+      <p class="intro-game">Me encanta nadar, ver anime y sumarme a voluntariados. He participado en Pride, KP Wasi, el Banco de Alimentos y OEECSA.</p>
+      <p class="intro-game"><a href="mailto:nataliamarce8@gmail.com">Escríbeme</a> · <a href="https://www.linkedin.com/in/natalia-marce-hidalgo-754200222/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://www.instagram.com/natt.doc/" target="_blank" rel="noopener">Instagram</a></p>
     </div>
   </div>
 </main>
-
 <script>
 const canvas = document.getElementById("gameCanvas");
 const ctx = canvas.getContext("2d");
@@ -313,6 +271,7 @@ canvas.addEventListener("mousedown", accionJuego);
 canvas.addEventListener("touchstart", accionJuego, { passive: false });
 
 document.addEventListener("keydown", function(e) {
+  if (e.target.closest("a,button,summary")) return;
   if (e.code === "Space") {
     e.preventDefault(); 
     if (!gameOver && !player.isJumping) { 

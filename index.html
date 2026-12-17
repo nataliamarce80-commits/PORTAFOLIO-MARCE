@@ -53,20 +53,16 @@
             transform: scale(1.03);
         }
     </style>
-</head>
+<link rel="stylesheet" href="marce.css"></head>
 <body class="bg-darkbg text-accent antialiased selection:bg-neutral-700 selection:text-white min-h-screen flex flex-col justify-between">
 
     <!-- Header Navigation -->
-    <header class="w-full px-6 md:px-12 py-6 flex items-center justify-between border-b border-neutral-800/60 sticky top-0 bg-[#121212]/90 backdrop-blur-md z-40">
-        <nav class="flex items-center gap-6 md:gap-8 text-xs md:text-sm font-semibold tracking-wider">
-            <button onclick="scrollToSection('work')" class="hover:text-white transition-colors uppercase cursor-pointer">Work</button>
-            <a href="proyecto5.html" class="hover:text-white transition-colors uppercase cursor-pointer">About</a>
-            <button onclick="openModal('contact-modal')" class="hover:text-white transition-colors uppercase cursor-pointer">Contact</button>
-        </nav>
-        <div class="project-title-font text-lg md:text-2xl font-bold tracking-widest text-white cursor-pointer" onclick="scrollToSection('work')">
-            NATALIA MARCE
-        </div>
-    </header>
+    <div class="nmbar" role="navigation" aria-label="Principal"><div class="nminner">
+<a href="./#work" aria-current="page">Work</a>
+<a href="proyecto5.html" >About</a>
+<details><summary>Contact</summary><div class="nmpop"><a href="mailto:nataliamarce8@gmail.com">nataliamarce8@gmail.com</a><a href="https://www.linkedin.com/in/natalia-marce-hidalgo-754200222/" target="_blank" rel="noopener">LinkedIn ↗</a><a href="https://www.instagram.com/natt.doc/" target="_blank" rel="noopener">Instagram ↗</a></div></details>
+<a class="nmlogo" href="./#work">Natalia Marce</a></div></div>
+<script>(()=>{const contact=document.querySelector('.nmbar details');document.addEventListener('click',e=>{if(!contact.contains(e.target))contact.open=false});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&contact.open){contact.open=false;contact.querySelector('summary').focus()}})})()</script>
 
     <!-- Main Content: Projects Grid -->
     <main id="work" class="flex-grow px-4 md:px-12 py-8 md:py-12 max-w-[1600px] mx-auto w-full">
@@ -78,10 +74,7 @@
                 </div>
                 <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-80 group-hover:opacity-90 transition-opacity"></div>
                 
-                <div class="absolute top-4 left-4 bg-neutral-900/90 text-neutral-200 text-[10px] md:text-xs font-semibold px-3 py-1.5 rounded border border-neutral-700/80 shadow-lg backdrop-blur-sm pointer-events-none flex items-center gap-2">
-                    <i class="fa-solid fa-award text-amber-400"></i>
-                    <span>Plata · Clio Entertainment</span>
-                </div>
+                <div class="awardmark" aria-hidden="true"><div class="seal"><img class="clio" src="storia-waves/clio-entertainment.webp" alt=""></div></div><span class="award-caption">Plata · Clio Entertainment</span>
 
                 <div class="relative z-10 p-6 md:p-8 flex flex-col justify-end">
                     <span class="text-xs uppercase tracking-widest text-neutral-400 font-medium mb-1">Disney</span>
@@ -95,10 +88,7 @@
                 </div>
                 <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-80 group-hover:opacity-90 transition-opacity"></div>
                 
-                <div class="absolute top-4 left-4 bg-neutral-900/90 text-neutral-200 text-[10px] md:text-xs font-semibold px-3 py-1.5 rounded border border-neutral-700/80 shadow-lg backdrop-blur-sm pointer-events-none flex items-center gap-2">
-                    <i class="fa-solid fa-award text-amber-400"></i>
-                    <span>Shortlist FIAP Estudiantes</span>
-                </div>
+                <div class="awardmark" aria-hidden="true"><div class="seal"><img class="fiap" src="duo-vpn/fiap.webp" alt=""></div></div><span class="award-caption">Shortlist FIAP Estudiantes</span>
 
                 <div class="relative z-10 p-6 md:p-8 flex flex-col justify-end">
                     <span class="text-xs uppercase tracking-widest text-neutral-400 font-medium mb-1">Duolingo</span>
@@ -129,10 +119,7 @@
                 </div>
                 <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-80 group-hover:opacity-90 transition-opacity"></div>
                 
-                <div class="absolute top-4 left-4 bg-neutral-900/90 text-neutral-200 text-[10px] md:text-xs font-semibold px-3 py-1.5 rounded border border-neutral-700/80 shadow-lg backdrop-blur-sm pointer-events-none flex items-center gap-2">
-                    <i class="fa-solid fa-award text-amber-400"></i>
-                    <span>Shortlist Festival El Sol Jóvenes Talentos</span>
-                </div>
+                <div class="awardmark" aria-hidden="true"><div class="seal"><img class="sol" src="heatmaps/el-sol.webp" alt=""></div></div><span class="award-caption">Shortlist Festival El Sol Jóvenes Talentos</span>
 
                 <div class="relative z-10 p-6 md:p-8 flex flex-col justify-end">
                     <span class="text-xs uppercase tracking-widest text-neutral-400 font-medium mb-1">Cabify</span>
@@ -146,10 +133,7 @@
                 </div>
                 <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-80 group-hover:opacity-90 transition-opacity"></div>
                 
-                <div class="absolute top-4 left-4 bg-neutral-900/90 text-neutral-200 text-[10px] md:text-xs font-semibold px-3 py-1.5 rounded border border-neutral-700/80 shadow-lg backdrop-blur-sm pointer-events-none flex items-center gap-2">
-                    <i class="fa-solid fa-award text-amber-400"></i>
-                    <span>Shortlist Bloom Festival</span>
-                </div>
+                <div class="awardmark" aria-hidden="true"><div class="seal"><img class="bloom" src="el-te-colado/bloom.webp" alt=""></div></div><span class="award-caption">Shortlist Bloom Festival</span>
 
                 <div class="relative z-10 p-6 md:p-8 flex flex-col justify-end">
                     <span class="text-xs uppercase tracking-widest text-neutral-400 font-medium mb-1">McColin's</span>
@@ -163,10 +147,7 @@
                 </div>
                 <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-80 group-hover:opacity-90 transition-opacity"></div>
 
-                <div class="absolute top-4 left-4 bg-neutral-900/90 text-neutral-200 text-[10px] md:text-xs font-semibold px-3 py-1.5 rounded border border-neutral-700/80 shadow-lg backdrop-blur-sm pointer-events-none flex items-center gap-2">
-                    <i class="fa-solid fa-award text-amber-400"></i>
-                    <span>Shortlist APAP Jóvenes Talentos</span>
-                </div>
+                <div class="awardmark" aria-hidden="true"><div class="seal"><img class="apap" src="a-tu-reves/apap.webp" alt=""></div></div><span class="award-caption">Shortlist APAP Jóvenes Talentos</span>
 
                 <div class="relative z-10 p-6 md:p-8 flex flex-col justify-end">
                     <span class="text-xs uppercase tracking-widest text-neutral-400 font-medium mb-1">Battimix</span>
@@ -197,8 +178,8 @@
         <div>&copy; 2026 Natalia Marce. Todos los derechos reservados.</div>
         <div class="flex items-center gap-6">
             <a href="mailto:nataliamarce8@gmail.com" class="hover:text-white transition-colors">Email</a>
-            <a href="https://linkedin.com" target="_blank" rel="noopener" class="hover:text-white transition-colors">LinkedIn</a>
-            <a href="https://instagram.com" target="_blank" rel="noopener" class="hover:text-white transition-colors">Instagram</a>
+            <a href="https://www.linkedin.com/in/natalia-marce-hidalgo-754200222/" target="_blank" rel="noopener" class="hover:text-white transition-colors">LinkedIn</a>
+            <a href="https://www.instagram.com/natt.doc/" target="_blank" rel="noopener" class="hover:text-white transition-colors">Instagram</a>
         </div>
     </footer>
 
