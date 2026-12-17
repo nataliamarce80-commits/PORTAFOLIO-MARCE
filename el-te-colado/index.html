@@ -37,9 +37,14 @@ picture img{height:100%;object-fit:cover}
 }
 @media(max-width:640px){.steps,.pair{grid-template-columns:1fr}.steps{gap:26px;padding:24px 5%}}
 </style>
-</head>
+<link rel="stylesheet" href="../marce.css"></head>
 <body>
-<nav><a href="../#work">← Portafolio</a><button class="motion-toggle" hidden></button></nav>
+<div class="nmbar" role="navigation" aria-label="Principal"><div class="nminner">
+<a href="../#work" >Work</a>
+<a href="../proyecto5.html" >About</a>
+<details><summary>Contact</summary><div class="nmpop"><a href="mailto:nataliamarce8@gmail.com">nataliamarce8@gmail.com</a><a href="https://www.linkedin.com/in/natalia-marce-hidalgo-754200222/" target="_blank" rel="noopener">LinkedIn ↗</a><a href="https://www.instagram.com/natt.doc/" target="_blank" rel="noopener">Instagram ↗</a></div></details>
+<a class="nmlogo" href="../#work">Natalia Marce</a></div></div>
+<script>(()=>{const contact=document.querySelector('.nmbar details');document.addEventListener('click',e=>{if(!contact.contains(e.target))contact.open=false});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&contact.open){contact.open=false;contact.querySelector('summary').focus()}})})()</script><div class="case-tools"><button class="motion-toggle" hidden></button></div>
 <main aria-label="El Té Colado">
 <picture class="loop">
   <source media="(prefers-reduced-motion: reduce)" srcset="portada.jpg">
